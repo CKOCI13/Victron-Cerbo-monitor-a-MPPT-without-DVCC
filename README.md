@@ -23,7 +23,7 @@ shows its readings, while the MPPT keeps charging from its own settings. The Cer
 - [How this solves it](#how-this-solves-it)
 - [What it shows](#what-it-shows)
 - [What you need](#what-you-need)
-- [Where the MPPT sits in an LTV1](#where-the-mppt-sits-in-an-ltv1)
+- [Where the MPPT sits in an LVT1](#where-the-mppt-sits-in-an-lvt1)
 - [Before you start: set up the MPPT itself](#before-you-start-set-up-the-mppt-itself)
 - [Try it on your PC in one minute](#try-it-on-your-pc-in-one-minute)
 - [Installing it](#installing-it)
@@ -45,7 +45,7 @@ managed battery on CAN, such as a Lithionics, the Cerbo switches DVCC on by itse
 Victron has no setting to leave one MPPT out of DVCC. If you want to *see* the MPPT on the Cerbo but have it
 charge only from its own settings, you need something else. That's what this is.
 
-In a Grand Design LTV1 this matters even more. The MPPT charges the **12 V AGM chassis batteries**, not the
+In a Grand Design LVT1 this matters even more. The MPPT charges the **12 V AGM chassis batteries**, not the
 51 V Lithionics house battery. DVCC assumes every solar charger feeds the battery its BMS manages, so it would
 apply the Lithionics' charge limits to an MPPT that is on a different battery.
 
@@ -95,7 +95,7 @@ closes the gap completely.
 The MPPT uses its only VE.Direct port for this cable, so you can't also plug in an MPPT Control display. The
 tablet takes its place.
 
-## Where the MPPT sits in an LTV1
+## Where the MPPT sits in an LVT1
 
 - **What it charges:** the two **12 V AGM chassis batteries**, wired in parallel under the driver's seat. They
   power the chassis and start the van. The MPPT is wired to the **rear 12 V bus bar**, which is cabled to them.
@@ -123,7 +123,7 @@ batteries have no BMS to protect them, so set the MPPT up properly in **VictronC
    maximum charge current within what the batteries' maker allows.
 3. **Temperature compensation:** leave lead-acid temperature compensation **on** (Victron's default for 12 V is
    about −16 mV per °C). AGMs need lower charge voltages when warm and higher when cold. By default the MPPT
-   uses its **own internal temperature**, and in an LTV1 it sits at the rear while the batteries are under the
+   uses its **own internal temperature**, and in an LVT1 it sits at the rear while the batteries are under the
    driver's seat. A Victron **Smart Battery Sense** on the batteries (over Bluetooth, VE.Smart network) gives it
    the real battery temperature. The Cerbo's temperature probe can't, because DVCC is what would pass it on.
 
