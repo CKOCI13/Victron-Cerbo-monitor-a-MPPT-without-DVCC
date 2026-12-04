@@ -806,7 +806,7 @@ class SimulatedMppt:
     the odd HEX frame) once a second. Nothing touches a serial port.
 
     A pretend day lasts 20 minutes followed by 4 minutes of night, on a 12 V AGM chassis
-    battery bank (as in a Grand Design LTV1), with bulk, absorption and float, so every state
+    battery bank (as in a Grand Design LVT1), with bulk, absorption and float, so every state
     shows up within half an hour. It is for
     trying out the screens, not for predicting what a real MPPT will do.
     """
