@@ -189,10 +189,27 @@ Do this once after installing, in daylight if you can. None of these steps can c
 | 2 | Cerbo › Settings › Devices | The MPPT appears **once**, as **Solar MPPT** (a DC source), and **not** as a solar charger |
 | 3 | Cerbo switch pane / web page | Battery voltage within about 0.1–0.2 V of the 12 V chassis bus (the D1 monitor's 12 V reading, or a meter on the rear bus bar), and panel power above zero in daylight |
 | 4 | VictronConnect, on the MPPT (Bluetooth) | Wait 5 minutes after installing. The state should be **Bulk, Absorption or Float**, not **External control** |
-| 5 | Cerbo › Settings › System setup › Charge control | Whatever DVCC shows, the MPPT isn't among the devices it controls any more (step 2) |
-| 6 | Restart the Cerbo, then repeat steps 1, 2 and 4 | Checks the start-up gap: 5 minutes after the restart, the MPPT must not be in External control |
+| 5 | VictronConnect › MPPT › Settings › Battery | **BMS controlled** must say **No**. If it says **Yes**, tap it and reset it (see below). **Required** if DVCC ever controlled this MPPT |
+| 6 | Cerbo › Settings › System setup › Charge control | Whatever DVCC shows, the MPPT isn't among the devices it controls any more (step 2) |
+| 7 | Restart the Cerbo, then repeat steps 1, 2, 4 and 5 | Checks the start-up gap: 5 minutes after the restart, the MPPT must not be in External control, and BMS controlled must still say No |
 
-If step 4 or 6 shows **External control** for more than a few minutes, please open an [issue](../../issues) with
+### Error #67 "BMS Connection lost": reset "BMS controlled"
+
+Once DVCC has controlled an MPPT with a managed battery (such as the Lithionics on VE.Can), the MPPT remembers it
+and switches its **BMS controlled** setting to **Yes** by itself. This can happen before you install the monitor, or
+in the few seconds after plugging in an intact VE.Direct cable, before the monitor takes the port.
+
+After the monitor stops Victron's driver, the Cerbo no longer sends the MPPT anything (that's the point). An MPPT
+still set to BMS controlled waits for messages that never come. It drops to Float, then shows
+**#67 BMS Connection lost** and **stops charging** as a safety precaution. In an LVT1, that means the chassis AGMs
+get no solar.
+
+To fix it, in VictronConnect on the MPPT: **Settings › Battery › BMS controlled: Yes**, tap it, and reset it so it
+says **No**. The #67 alert clears and the MPPT goes back to charging from its own settings. Check it again after
+restarting the Cerbo (step 7). If it keeps going back to Yes, the MPPT is still briefly getting DVCC messages at
+start-up: open an [issue](../../issues), or use the [one-way cable](#optional-a-one-way-cable).
+
+If step 4 or 7 shows **External control** for more than a few minutes, please open an [issue](../../issues) with
 the monitor's log. Uninstall it (`Cerbo Setup.bat` option 8) until it's sorted, and leave the VE.Direct cable
 unplugged.
 

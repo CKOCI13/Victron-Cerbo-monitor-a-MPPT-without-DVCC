@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+Docs only, from the first test with an intact VE.Direct cable (SmartSolar 150/45 on a Cerbo GX).
+
+- New required check: reset the MPPT's **BMS controlled** setting to **No** in VictronConnect. DVCC control sets it
+  to Yes; once the monitor takes over, the MPPT gets no more BMS messages, shows **#67 BMS Connection lost** and
+  stops charging. Added to "Check that it works" (README) and step 6 of the installation guide (now 7 checks), with
+  a troubleshooting row. The PDF still needs rebuilding from the HTML (`node docs/src/build.cjs`).
+
 ## 1.0.2 (2026-11-07)
 
 Fixes `port = auto` with the **one-way cable**, found in the first real test (SmartSolar on a Cerbo GX MK2).
