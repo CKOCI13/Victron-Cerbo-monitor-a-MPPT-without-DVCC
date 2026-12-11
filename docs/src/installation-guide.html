@@ -141,7 +141,8 @@ example through the D1). If they aren't, ask Victron before connecting.</p></div
   <b>any</b> of the Cerbo's three <b>VE.Direct</b> ports. They're small 4-pin sockets. They are <b>not</b> the RJ45
   sockets marked VE.Can or VE.Bus.</div></div>
 <div class="step"><div class="id">3.2</div><div>For the next few minutes the Cerbo shows the MPPT as a solar charger, and DVCC may
-  take control of it. That's expected: it's how the monitor finds the MPPT. It ends when you install the monitor in step 5.</div></div>
+  take control of it. That's expected: it's how the monitor finds the MPPT. It ends when you install the monitor in step 5.
+  DVCC control also sets the MPPT's <b>BMS controlled</b> to Yes: check 5 in step 6 resets it.</div></div>
 
 <!-- ======================================================================= 4 -->
 <h2><span class="num">4</span>Set up the Cerbo</h2>
@@ -204,12 +205,19 @@ example through the D1). If they aren't, ask Victron before connecting.</p></div
     and panel power above zero in daylight</td><td><span class="box"></span></td></tr>
   <tr><td>4</td><td>VictronConnect on the MPPT (Bluetooth)</td><td>Wait 5 minutes after installing. The state is
     <b>Bulk, Absorption or Float</b>, <b>not "External control"</b></td><td><span class="box"></span></td></tr>
-  <tr><td>5</td><td>Tablet browser</td><td><span class="mono">http://&lt;cerbo-ip&gt;:8090</span> opens and shows a
+  <tr><td>5</td><td>VictronConnect › Settings › Battery</td><td><b>BMS controlled</b> says <b>No</b>. If it says
+    <b>Yes</b>, tap it and reset it to No (see the red box below). <b>Required</b> if DVCC ever controlled this MPPT</td><td><span class="box"></span></td></tr>
+  <tr><td>6</td><td>Tablet browser</td><td><span class="mono">http://&lt;cerbo-ip&gt;:8090</span> opens and shows a
     <b>green</b> Control box</td><td><span class="box"></span></td></tr>
-  <tr><td>6</td><td>Restart the Cerbo, wait 5 min</td><td>Repeat checks 1, 2 and 4. This checks the start-up gap:
-    the MPPT must <b>not</b> be in External control</td><td><span class="box"></span></td></tr>
+  <tr><td>7</td><td>Restart the Cerbo, wait 5 min</td><td>Repeat checks 1, 2, 4 and 5. This checks the start-up gap:
+    the MPPT must <b>not</b> be in External control, and BMS controlled must still say No</td><td><span class="box"></span></td></tr>
 </table>
-<div class="panel red"><h3>If check 4 or 6 fails</h3>
+<div class="panel red"><h3>Error #67 "BMS Connection lost": reset BMS controlled</h3>
+<p style="margin:2pt 0">Once DVCC has controlled the MPPT with a managed battery (such as the Lithionics), the MPPT switches
+<b>BMS controlled</b> to <b>Yes</b> by itself. After the monitor takes over, the Cerbo sends it nothing, so the MPPT drops to
+Float, shows <b>#67 BMS Connection lost</b> and <b>stops charging</b> the chassis batteries. Fix: VictronConnect ›
+<b>Settings › Battery › BMS controlled</b>, tap it and reset it to <b>No</b>. Charging resumes from the MPPT's own settings.</p></div>
+<div class="panel red"><h3>If check 4 or 7 fails</h3>
 <p style="margin:2pt 0">If the MPPT stays in <b>External control</b> for more than a few minutes, uninstall the monitor
 (Cerbo Setup option 8, then restart the Cerbo) and unplug the VE.Direct cable. Then report it on the GitHub page under
 <b>Issues</b>, with the monitor's log (Cerbo Setup option 5).</p></div>
@@ -307,6 +315,8 @@ folders, services, device instances (70 and 71) and web pages (port 8088 for the
     to the one to monitor (step 5A, A3), then reinstall (option 4)</td></tr>
   <tr><td>Control: <b>Victron driver active!</b> for more than a minute</td><td>Victron's driver keeps coming back. Send the
     log (option 5) with an issue on GitHub. Meanwhile, uninstall (option 8) and restart the Cerbo</td></tr>
+  <tr><td>MPPT shows <b>#67 BMS Connection lost</b> and has stopped charging</td><td>BMS controlled is still Yes from when
+    DVCC controlled it. In VictronConnect: Settings › Battery › BMS controlled, reset it to No (check 5 in step 6)</td></tr>
   <tr><td>State: <b>No communication</b></td><td>No readings for 5 seconds. Check the cable. A cable longer than 10 m, or one
     that has been extended, won't work reliably</td></tr>
   <tr><td>Web page doesn't open</td><td>Use <span class="mono">http://</span>, not https, and include <span class="mono">:8090</span>.
